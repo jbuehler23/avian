@@ -14,19 +14,22 @@ to its own root manifest.
 The `debugdump` examples and their `bevy_mod_debugdump` dev-dependency are
 removed, since that crate only has releases for released Bevy.
 
-Bevy comes from `{ git = "https://github.com/bevyengine/bevy", branch = "main" }`,
-spelled the same way Jackdaw spells it, so both resolve to one copy of Bevy.
-The commit is chosen by the consumer's `Cargo.lock`, not here.
+Bevy comes from `https://github.com/bevyengine/bevy` with `rev` set to one
+commit. The dependency forks still ask for its `main` branch, so the root
+manifest patches `https://github.com/bevyengine/bevy` with the same commit. Cargo
+refuses a patch with the address it replaces, so the patch spells the address
+`https://github.com/bevyengine//bevy`. A consumer adds the same patch section to
+its own root manifest, with the same `rev`, and gets one copy of Bevy.
 
 ## Moving to a newer Bevy commit
 
 1. Rebase this branch on upstream `main`.
-2. In Jackdaw, update its Bevy commit (`cargo update -p bevy`), then copy its
-   `Cargo.lock` here and run `cargo check --all-features` (or the crate's
-   usual feature set) to find what broke.
+2. Change `rev` in the root manifest and in every crate's manifest, then run
+   `cargo update -p bevy` and `cargo check -p avian3d -p avian2d` to find what
+   broke.
 3. Fix the compile errors, commit, and push `bevy-main`.
-4. In Jackdaw's `integrations/physics`, run `cargo update -p avian3d -p avian2d`
-   so its lockfile picks up the new commit.
+4. In each consumer, change the `rev` of its patch section to match and run
+   `cargo update -p avian3d -p avian2d`.
 
 The dependency forks (`bevy_heavy`, `bevy_transform_interpolation`,
 `glam_matrix_extras`, `glamx`) carry the same branch and are moved first, in

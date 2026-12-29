@@ -13,3 +13,10 @@ opt-level = 1 # Use slightly better optimization, so examples work
 
 [patch.crates-io]
 glamx = { git = "https://github.com/jbuehler23/glamx", branch = "bevy-main" }
+
+[patch."https://github.com/bevyengine/bevy"]
+bevy = { git = "https://github.com/bevyengine//bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6" }
+bevy_curve = { git = "https://github.com/bevyengine//bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6" }
+bevy_math = { git = "https://github.com/bevyengine//bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6" }
+bevy_reflect = { git = "https://github.com/bevyengine//bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6" }
+bevy_shape = { git = "https://github.com/bevyengine//bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6" }

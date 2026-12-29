@@ -7,7 +7,7 @@ edition = "2024"
 use-debug-plugin = []
 
 [dependencies]
-bevy = { git = "https://github.com/bevyengine/bevy", branch = "main", default-features = false, features = ["2d", "ui"] }
+bevy = { git = "https://github.com/bevyengine/bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6", default-features = false, features = ["2d", "ui"] }
 avian2d = { path = "../avian2d", default-features = false, features = [
     "diagnostic_ui",
 ] }

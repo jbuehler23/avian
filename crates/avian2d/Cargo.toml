@@ -75,13 +75,13 @@ bench = false
 
 [dependencies]
 avian_derive = { path = "../avian_derive", version = "0.2" }
-bevy = { git = "https://github.com/bevyengine/bevy", branch = "main", default-features = false, features = [
+bevy = { git = "https://github.com/bevyengine/bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6", default-features = false, features = [
     "std",
     "bevy_log",
 ] }
-bevy_curve = { git = "https://github.com/bevyengine/bevy", branch = "main", features = ["approx"] }
-bevy_math = { git = "https://github.com/bevyengine/bevy", branch = "main", features = ["approx"] }
-bevy_shape = { git = "https://github.com/bevyengine/bevy", branch = "main", features = ["approx"] }
+bevy_curve = { git = "https://github.com/bevyengine/bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6", features = ["approx"] }
+bevy_math = { git = "https://github.com/bevyengine/bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6", features = ["approx"] }
+bevy_shape = { git = "https://github.com/bevyengine/bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6", features = ["approx"] }
 glam_matrix_extras = { git = "https://github.com/jbuehler23/glam_matrix_extras", branch = "bevy-main", features = ["bevy_reflect"] }
 bevy_heavy = { git = "https://github.com/jbuehler23/bevy_heavy", branch = "bevy-main" }
 bevy_transform_interpolation = { git = "https://github.com/jbuehler23/bevy_transform_interpolation", branch = "bevy-main" }
@@ -102,7 +102,7 @@ disqualified = { version = "1.0" }
 
 [dev-dependencies]
 examples_common_2d = { path = "../examples_common_2d" }
-bevy = { git = "https://github.com/bevyengine/bevy", branch = "main", default-features = false, features = ["2d", "ui"] }
+bevy = { git = "https://github.com/bevyengine/bevy", rev = "2aa789046b71d71793539c53e8fad06e2aae79c6", default-features = false, features = ["2d", "ui"] }
 bevy_heavy = { git = "https://github.com/jbuehler23/bevy_heavy", branch = "bevy-main", features = ["approx"] }
 glam = { version = "0.34", features = ["bytemuck"] }
 bytemuck = "1.19"
